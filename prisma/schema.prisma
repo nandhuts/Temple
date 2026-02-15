@@ -1,0 +1,62 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Pooja {
+  id          Int       @id @default(autoincrement())
+  name        String
+  description String?
+  price       Float
+  timing      String?   // e.g., "Morning 6:00 AM"
+  image       String?
+  bookings    Booking[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Booking {
+  id             Int      @id @default(autoincrement())
+  poojaId        Int
+  pooja          Pooja    @relation(fields: [poojaId], references: [id])
+  devoteeName    String
+  nakshatram     String?
+  email          String?
+  phone          String
+  date           DateTime
+  status         String   @default("PENDING") // PENDING, CONFIRMED, COMPLETED
+  paymentId      String?
+  createdAt      DateTime @default(now())
+}
+
+model Event {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String
+  date        DateTime
+  image       String?
+  location    String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Donation {
+  id            Int      @id @default(autoincrement())
+  donorName     String
+  amount        Float
+  purpose       String?  // e.g., "Annadanam", "General"
+  paymentId     String?
+  createdAt     DateTime @default(now())
+}
+
+model GalleryImage {
+  id          Int      @id @default(autoincrement())
+  url         String
+  category    String?  // e.g., "Festival", "Deity"
+  caption     String?
+  createdAt   DateTime @default(now())
+}
