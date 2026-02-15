@@ -28,6 +28,20 @@ Since Git is not in your system path, you need to install it first. After instal
 4.  Select your repository.
 5.  Click **Deploy**.
 
+## 5. How to Update Your Website
+Whenever you make changes to the code (e.g., updating text, images, or features), follow these steps to update the live site:
+
+1.  **Make your changes** in the code.
+2.  **Save** all files.
+3.  Open your **Terminal** or Command Prompt in the project folder.
+4.  Run these three commands:
+    ```bash
+    git add .
+    git commit -m "Description of your changes"
+    git push origin main
+    ```
+5.  **Done!** Vercel will automatically detect the new code and redeploy your website within a minute or two.
+
 ## ⚠️ Important Database Note (SQLite)
 Your project uses **SQLite**, creating a local database file (`dev.db`).
 - **On Vercel**: The file system is temporary (read-only for persistent storage).
